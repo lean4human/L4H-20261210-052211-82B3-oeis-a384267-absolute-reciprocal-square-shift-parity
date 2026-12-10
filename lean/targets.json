@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052211-82B3-oeis-a384267-absolute-reciprocal-square-shift-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A384267, specified by $A(0)=1$ and\n$$\na(n)=\\left|[x^n]\\left(1+\\frac{x}{A(x)^2}\\right)\\right|\\qquad(n\\ge 0).\n$$\nProve that for every integer $n\\ge 1$,\n$$\na(n)\\equiv \\frac{\\binom{3n-1}{n}}{3n-1}\\pmod{2}.\n$$",
+          "title": "Hanna’s parity conjecture (C.1) for OEIS A384267",
+          "value": "The congruence expresses the parity of each positive-degree coefficient of an implicitly defined generating series in terms of an explicit binomial quotient."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为 OEIS A384267 的普通生成级数，由 $A(0)=1$ 和下式确定。\n$$\na(n)=\\left|[x^n]\\left(1+\\frac{x}{A(x)^2}\\right)\\right|\\qquad(n\\ge 0).\n$$\n证明对每个整数 $n\\ge 1$，都有\n$$\na(n)\\equiv \\frac{\\binom{3n-1}{n}}{3n-1}\\pmod{2}.\n$$",
+          "title": "OEIS A384267 的 Hanna 奇偶性猜想（C.1）",
+          "value": "这条同余式用显式的二项式商给出隐式定义的生成级数各正次数项系数的奇偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Revision 13, Comments (%C), conjecture (C.1). The series is defined in Name (%N) and Formula (%F) (1). Offset (%O) starts at 0 and the data (%S) give a(0)=1.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited for OEIS A384267. TrureTuring proves (C.1) at all positive indices in D5.S1.Recurrence.Parity.AbsoluteReciprocalSquareShiftParity.hanna_conjecture at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "8fc8ea3f7210bb3e0fa5afafec311c39474de6d8",
+        "sha256": "2c3407f8d04d44d6bd8acff7a5c96b13355d1b2e77483ba51a9d5c45654ef22a"
+      },
+      "state": "preparing",
+      "target_digest": "f6192e226e3345e31c4b62d07e46ab5f450dc5c988be9c0f67f6e97efc55a37c"
+    }
+  }
 }
