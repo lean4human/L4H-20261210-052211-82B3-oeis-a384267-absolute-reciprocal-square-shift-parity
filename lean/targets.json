@@ -24,6 +24,30 @@
           "value": "这条同余式用显式的二项式商给出隐式定义的生成级数各正次数项系数的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is included in the fixed point and gives a(0)=1. The congruence starts at n=1, with denominator two and exact quotient one.",
+        "correspondence": {
+          "conclusion": "For every positive integer n, the coefficient has the same residue modulo two as the exact quotient of binomial(3n−1,n) by 3n−1.",
+          "correspondence": "The two frozen Lean implications encode the constant and coefficient conditions. Integer remainder equality encodes the positive-index congruence.",
+          "definitions": "The ordinary series has integer coefficients. The coefficient of x to degree n is a(n), and Formula (1) takes absolute values coefficient by coefficient.",
+          "hypotheses": "The constant coefficient is one and the coefficient equation holds at every natural index, giving a well-defined reciprocal in the integer series ring.",
+          "reviewer": "site-review-Bb-2QiumQARRSS7KVsjQleP0Mny1VZHdc83_2rh-PWc",
+          "scope": "The frozen obligation covers all of (C.1). Comments (C.2) and (C.3) have their own sign and asymptotic claims, and Formula (2) is linked to (C.2).",
+          "source_statement": "OEIS A384267 revision 13 places (C.1) in Comments as a congruence modulo two for the sequence defined in Name and Formula (1)."
+        },
+        "dependencies": "Target.lean uses Mathlib for integer formal power series and natural binomial coefficients. The fixed TrureTuring reference supplies exact divisibility and a positive proof.",
+        "domains": "A is in the formal power series ring over the integers. Coefficients are indexed by natural numbers, and the conclusion applies to all positive indices.",
+        "evidence": {
+          "audit_sha256": "4ef4566e1156089313abad79d25806bf55433e830eea95f60667b45ce7018632",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e0b9b42a3027e815c2543eabe6fdd1462ff168270d5b52cf25e4b46fc4d3da2d"
+        },
+        "nonvacuity": "The pinned generating_equation exhibits a series satisfying both premises. The pinned generating_unique identifies any series satisfying the coefficient equation.",
+        "preparer": "site-publication-8fc8ea3f7210bb3e0fa5afafec311c39474de6d8",
+        "reviewer": "site-review-Bb-2QiumQARRSS7KVsjQleP0Mny1VZHdc83_2rh-PWc",
+        "source_sha256": "2c3407f8d04d44d6bd8acff7a5c96b13355d1b2e77483ba51a9d5c45654ef22a",
+        "target_digest": "f6192e226e3345e31c4b62d07e46ab5f450dc5c988be9c0f67f6e97efc55a37c"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "8fc8ea3f7210bb3e0fa5afafec311c39474de6d8",
         "sha256": "2c3407f8d04d44d6bd8acff7a5c96b13355d1b2e77483ba51a9d5c45654ef22a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6192e226e3345e31c4b62d07e46ab5f450dc5c988be9c0f67f6e97efc55a37c"
     }
   }
