@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero denotes the constant coefficient and has value one. It remains in the recurrence domain throughout.",
+      "clause": "series-and-constant",
+      "conclusion": "The Lean constant-coefficient hypothesis gives the same normalization used in both language versions and the OEIS entry.",
+      "definitions": "The coefficient of x to degree i in A is a(i), and evaluation of the constant term corresponds to constantCoeff A.",
+      "dependencies": "The constant and coefficient operations are defined for PowerSeries ℤ in Mathlib. The frozen target states the assumptions directly.",
+      "hypotheses": "The archived initial term is one, and Formula (1) has constant term one because the reciprocal is multiplied by x.",
+      "nonvacuity": "The pinned generating_equation supplies a series with constant coefficient one that also satisfies the recurrence.",
+      "quantifiers": "Lean ranges over all integer formal power series, with its later implications selecting the source series through the stated coefficient conditions.",
+      "scope_and_credit": "The ordinary-series identification comes from Hanna’s A384267, revision 13, Name, Formula (1), Offset and initial data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the constant 1 contributes one. At index one the reciprocal has constant coefficient one, yielding a(1)=1.",
+      "clause": "coefficient-recurrence",
+      "conclusion": "Equality of every coefficient gives exactly the coefficientwise fixed-point condition behind OEIS Formula (1).",
+      "definitions": "The coefficient is extracted from 1 plus x times the inverse of A squared, and integer absolute value is applied to that coefficient.",
+      "dependencies": "The x factor shifts positive-degree coefficients by one. This makes the manuscript formula agree with the source form 1+x times coefficientwise absolute values of the reciprocal.",
+      "hypotheses": "The preceding constant coefficient condition makes A squared have constant coefficient one and permits invOfUnit (A ^ 2) 1.",
+      "nonvacuity": "The pinned generating_equation exhibits this fixed point, and generating_unique identifies every series with these coefficients.",
+      "quantifiers": "The coefficient equation holds for every natural index i, covering exactly the nonnegative degrees in the manuscript.",
+      "scope_and_credit": "Hanna’s Name, Formula (1) and the related-series example give the defining recurrence for all parts of the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the quotient is binomial(2,1)/2=1. The n=0 coefficient is defined and outside the positive-index conclusion.",
+      "clause": "positive-index-congruence",
+      "conclusion": "Equality of residues modulo two proves the positive direction of the congruence stated as (C.1) in the original Comments.",
+      "definitions": "The same 3n−1 occurs as upper binomial index and denominator, the lower index is n, and both integer remainders use divisor two.",
+      "dependencies": "The upstream hanna_conjecture has the exact positive-index remainder equality. The solution identifies the coefficient via generating_unique and coeff_mk.",
+      "hypotheses": "The two implications about A remain in force. For a positive n the denominator is positive and the binomial division is exact.",
+      "nonvacuity": "The generating series exists, and the archived initial data begin with a(0)=1 and a(1)=1 at the first eligible index.",
+      "quantifiers": "The conclusion quantifies over every natural number n with 1 ≤ n, which is the set of positive integer indices.",
+      "scope_and_credit": "This obligation is Paul D. Hanna’s (C.1) in revision 13. TrureTuring is credited for the later formal proof of all positive indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reciprocal has constant term one. At the first positive index the denominator is two and the division 2/2 is exact.",
+      "clause": "reciprocal-and-exact-quotient",
+      "conclusion": "The rendered fraction denotes the exact integer quotient used in the congruence. The inverse and quotient introduce no additional Lean hypotheses.",
+      "definitions": "Lean takes the unit inverse of the square in the integer series ring, divides in the naturals, then casts the quotient to the integers.",
+      "dependencies": "Mathlib provides the unit inverse and natural division. TrureTuring ternary_dvd identifies this division as exact for positive n.",
+      "hypotheses": "Constant coefficient one ensures the inverse exists, and the pinned ternary_dvd theorem gives divisibility throughout the conclusion’s index range.",
+      "nonvacuity": "The pinned generating_equation guarantees a series satisfying the recurrence, while exact divisibility holds for each permitted index.",
+      "quantifiers": "The inverse is used for every coefficient of any series with constant term one. The exact quotient is interpreted at every positive index.",
+      "scope_and_credit": "The reciprocal and quotient interpret Hanna’s Formula (1) and Comment (C.1), with the divisibility lemma credited to the fixed TrureTuring source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e0b9b42a3027e815c2543eabe6fdd1462ff168270d5b52cf25e4b46fc4d3da2d",
+  "repository": "lean4human/L4H-20261210-052211-82B3-oeis-a384267-absolute-reciprocal-square-shift-parity",
+  "reviewer_operation": "site-review-Bb-2QiumQARRSS7KVsjQleP0Mny1VZHdc83_2rh-PWc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A384267 revision 13 gives the sequence in Name and Formula (1), starts its offset at zero and lists its first term as one. Its Comments ask for a parity congruence with the stated binomial quotient in (C.1). The frozen README and Lean target preserve the integer series, coefficientwise absolute value, index ranges, exact quotient interpretation and congruence modulo two. The sign and ratio claims in (C.2) and (C.3) are independently located in the archive. Formula (2) is explicitly implied by (C.2).",
+  "source_digest": "2c3407f8d04d44d6bd8acff7a5c96b13355d1b2e77483ba51a9d5c45654ef22a",
+  "target_id": "proposition"
+}
